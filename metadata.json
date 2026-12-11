@@ -1,0 +1,6 @@
+{
+  "name": "VRRV Family Vasudha Foundation",
+  "description": "VRRV Family Vasudha Foundation — Humanitarian seva initiatives, student educational assistance, and patient medical support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

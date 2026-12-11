@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VRRV Family Vasudha Foundation</title>
+  <meta name="description" content="VRRV Family Vasudha Foundation — Humanitarian seva initiatives, student educational assistance, and patient medical support." />
+  <meta property="og:title" content="VRRV Family Vasudha Foundation" />
+  <meta property="og:description" content="VRRV Family Vasudha Foundation — Humanitarian seva initiatives, student educational assistance, and patient medical support." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --fg:#0d0c0b;
+      --fg-soft:rgba(13,12,11,.64);
+      --fg-faint:rgba(13,12,11,.42);
+      --shade:#f2f0ec;
+      --rule:rgba(13,12,11,.16);
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --pill-bg:#0a0908;
+      --pill-fg:#ffffff;
+    }
+
+    *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+    html{ -webkit-text-size-adjust:100%; }
+    body{
+      background:var(--shade);
+      color:var(--fg);
+      font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+      font-weight:400;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .boot{
+      position:fixed; inset:0; z-index:90;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+      background:var(--shade);
+      transition:opacity .7s var(--ease), visibility .7s;
+    }
+    .boot.done{ opacity:0; visibility:hidden; }
+    .boot p{ font-size:12.5px; letter-spacing:.05em; color:var(--fg-faint); }
+    .bar{ width:150px; height:1px; background:var(--rule); overflow:hidden; }
+    .bar i{
+      display:block; height:100%; width:100%;
+      background:var(--fg);
+      transform:scaleX(0); transform-origin:0 50%;
+    }
+
+    .stage{
+      position:fixed; inset:0; z-index:0; overflow:hidden;
+      background:var(--shade);
+    }
+    .stage video{
+      position:absolute; top:50%; left:50%; width:100%; height:100%;
+      transform:translate(-50%,-50%) scale(1.02);
+      object-fit:cover;
+      filter:contrast(1.02);
+      will-change:transform;
+    }
+    .veil{
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        linear-gradient(to bottom, rgba(242,240,236,.62) 0%, rgba(242,240,236,.12) 22%, rgba(242,240,236,.12) 78%, rgba(242,240,236,.66) 100%),
+        radial-gradient(100% 80% at 50% 48%, rgba(242,240,236,0) 0%, rgba(242,240,236,.34) 100%),
+        rgba(242,240,236,.20);
+    }
+    .grain{
+      position:absolute; inset:-50%; opacity:.13; mix-blend-mode:multiply; pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+    }
+
+    .meter{
+      position:fixed; top:0; left:0; z-index:50; height:2px; width:100%;
+      transform:scaleX(0); transform-origin:0 50%;
+      background:var(--fg); opacity:.55;
+    }
+
+    .chrome{
+      position:fixed; left:0; right:0; top:0; z-index:40;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:max(14px, calc(env(safe-area-inset-top, 0px) + 12px)) clamp(16px, 3.4vw, 44px) 14px;
+      background:linear-gradient(to bottom, rgba(242,240,236,.94) 0%, rgba(242,240,236,.78) 72%, rgba(242,240,236,0) 100%);
+    }
+    .mark{
+      display:flex; align-items:center; gap:9px;
+      font-size:15px; letter-spacing:-.012em; color:var(--fg);
+      min-width:0; flex-shrink:1;
+    }
+    .mark-star{ opacity:.85; }
+    .mark-logo{
+      display:block; height:clamp(72px, 8.8vw, 104px); width:auto;
+      object-fit:contain;
+    }
+
+    .nav{
+      display:flex; align-items:center; gap:clamp(14px, 2.4vw, 32px); flex-shrink:0;
+    }
+    .nav a:not(.pill){
+      color:var(--fg); text-decoration:none; font-size:14.5px; letter-spacing:-.008em;
+      opacity:.88; transition:opacity .3s var(--ease);
+    }
+    .nav a:not(.pill):hover{ opacity:1; }
+
+    .pill{
+      display:inline-flex; align-items:center; justify-content:center;
+      height:40px; padding:0 21px; border-radius:999px;
+      background:var(--pill-bg); color:var(--pill-fg);
+      font-size:14.5px; font-weight:500; letter-spacing:-.008em;
+      text-decoration:none; white-space:nowrap; opacity:1;
+      border:1px solid rgba(10,9,8,.12);
+      box-shadow:0 1px 0 rgba(255,255,255,.10) inset;
+      -webkit-text-fill-color:var(--pill-fg);
+      transition:transform .4s var(--ease), background .3s var(--ease), color .3s var(--ease);
+    }
+    .nav .pill{ color:#fff; -webkit-text-fill-color:#fff; }
+    .pill:hover, .pill:focus-visible{
+      transform:translateY(-2px); background:#000; color:#fff; -webkit-text-fill-color:#fff;
+    }
+    .pill:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+
+    .panels{ position:fixed; inset:0; z-index:20; pointer-events:none; }
+    .panel{
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+      padding:max(104px, calc(env(safe-area-inset-top, 0px) + 88px)) clamp(20px, 5vw, 60px) max(96px, calc(env(safe-area-inset-bottom, 0px) + 80px));
+      opacity:0; will-change:opacity,transform;
+    }
+    .panel[aria-hidden="true"] .cta{ pointer-events:none; }
+
+    .eyebrow{
+      display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+      gap:6px 12px; font-size:12.5px; letter-spacing:.045em; color:var(--fg-soft);
+      margin-bottom:clamp(16px,2vw,22px); max-width:min(46ch, 100%); text-align:center;
+    }
+    h1{
+      font-weight:400; font-size:clamp(34px, 7.1vw, 104px); line-height:.98;
+      letter-spacing:-.036em; max-width:15ch; text-wrap:balance;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > h1:nth-of-type(1){
+      font-size:clamp(30.6px, 6.39vw, 93.6px);
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:clamp(14px, 2.2vw, 28px) clamp(18px, 3vw, 44px);
+      width:100%; max-width:min(820px, 100%);
+      font-size:clamp(22px, 3vw, 42px); line-height:1.1; letter-spacing:-.025em;
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar{
+      display:flex; flex-direction:column; align-items:center; gap:clamp(4px, .6vw, 8px);
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+      font-size:clamp(14px, 1.55vw, 21px); line-height:1.3;
+      letter-spacing:0; color:var(--fg-soft);
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+      display:flex; flex-direction:column; align-items:center;
+      gap:clamp(12px, 1.8vw, 22px);
+      width:100%; max-width:min(760px, 100%);
+      font-size:clamp(24px, 3.8vw, 52px); line-height:1.06; letter-spacing:-.03em;
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-title{
+      display:block; max-width:24ch; text-wrap:balance;
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+      display:block; font-size:clamp(15px, 1.45vw, 22px); line-height:1.45;
+      letter-spacing:-.01em; color:var(--fg-soft);
+      max-width:min(54ch, 100%); text-wrap:pretty;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+      position:absolute; z-index:-1;
+      top:max(116px, calc(env(safe-area-inset-top, 0px) + 104px));
+      right:0;
+      width:clamp(242px, 38.5vw, 594px);
+      aspect-ratio:1 / 1;
+      object-fit:contain; object-position:right top;
+      transform-origin:right center;
+      transform:perspective(1100px) rotateY(-6deg) rotateX(2deg);
+      filter:drop-shadow(-12px 18px 26px rgba(13,12,11,.18)) drop-shadow(-2px 4px 8px rgba(13,12,11,.10));
+      pointer-events:none;
+    }
+    .sub{
+      margin-top:clamp(18px,2.2vw,28px); font-size:clamp(15px,1.28vw,19px);
+      line-height:1.5; letter-spacing:-.008em; color:var(--fg-soft);
+      max-width:min(46ch, 100%); text-wrap:pretty;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > p.sub .sub-te{
+      display:block; letter-spacing:0; color:var(--fg); margin-bottom:6px;
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(2) .sub-lead{
+      display:block; font-weight:500; color:var(--fg); margin-bottom:6px;
+    }
+    .cta{
+      margin-top:clamp(28px,3.4vw,44px); pointer-events:auto; width:100%;
+      display:flex; justify-content:center;
+    }
+    .cta .pill{ height:48px; padding:0 27px; font-size:15px; max-width:min(100%, 320px); }
+    main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1),
+    main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1){
+      flex-direction:column; align-items:center; gap:clamp(10px, 1.4vw, 14px);
+      margin-top:clamp(20px, 2.6vw, 34px);
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1),
+    main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2),
+    main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2){
+      width:40px; height:64px; max-width:none; padding:0;
+      flex-direction:column;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1):hover,
+    main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1):focus-visible,
+    main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2):hover,
+    main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2):focus-visible,
+    main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2):hover,
+    main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2):focus-visible{
+      transform:translateY(2px);
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) svg,
+    main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2) svg,
+    main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2) svg{
+      width:18px; height:24px; display:block;
+      animation:arrowDown 2.2s var(--ease) infinite;
+    }
+    @keyframes arrowDown{
+      0%, 100%{ transform:translateY(-2px); opacity:.85; }
+      50%{ transform:translateY(3px); opacity:1; }
+    }
+    @keyframes arrowUp{
+      0%, 100%{ transform:translateY(2px); opacity:.85; }
+      50%{ transform:translateY(-3px); opacity:1; }
+    }
+    .scroll-top-cta{
+      display:flex; justify-content:flex-end;
+      margin-top:clamp(24px, 3.2vw, 40px);
+    }
+    .scroll-top-pill{
+      width:40px; height:64px; max-width:none; padding:0;
+      flex-direction:column;
+    }
+    .scroll-top-pill svg{
+      width:18px; height:24px; display:block;
+      animation:arrowUp 2.2s var(--ease) infinite;
+    }
+
+    .foot{
+      position:fixed; bottom:0; left:0; right:0; z-index:40;
+      display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 18px;
+      margin:0 auto;
+      padding:14px clamp(16px, 4vw, 24px) max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+      font-size:12px; line-height:1.45; letter-spacing:.02em; color:var(--fg-faint);
+      text-align:center; pointer-events:none;
+      background:linear-gradient(to top, rgba(242,240,236,.92) 0%, rgba(242,240,236,.72) 72%, rgba(242,240,236,0) 100%);
+    }
+    .foot-social{
+      display:inline-flex; align-items:center; gap:2px;
+      pointer-events:auto;
+    }
+    .foot-social a{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:36px; height:36px; border-radius:999px;
+      color:var(--fg-soft); text-decoration:none;
+      transition:color .25s var(--ease), transform .25s var(--ease), background-color .25s var(--ease);
+    }
+    .foot-social a:hover, .foot-social a:focus-visible{
+      color:var(--fg); background:rgba(13,12,11,.06); transform:translateY(-1px);
+    }
+    .foot-social a:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+    .foot-social svg{ width:15px; height:15px; display:block; }
+
+    .track{
+      position:relative; z-index:25; pointer-events:none;
+      padding-top:max(520vh, 3000px);
+    }
+    .society-essay{
+      pointer-events:auto;
+      background:transparent;
+      padding:clamp(140px, 18vw, 220px) clamp(20px, 5vw, 60px) max(112px, calc(env(safe-area-inset-bottom, 0px) + 96px));
+    }
+    .society-inner{
+      max-width:68ch; margin:0 auto;
+      background:transparent;
+      border-top:1px solid var(--rule);
+      padding-top:clamp(32px, 5vw, 56px);
+      text-shadow:0 1px 18px rgba(242,240,236,.65);
+    }
+    .society-title{
+      font-weight:400; font-size:clamp(30px, 4.4vw, 60px);
+      line-height:1.04; letter-spacing:-.03em; color:var(--fg);
+      text-wrap:balance;
+    }
+    .society-byline{
+      margin-top:12px; font-size:clamp(13px, 1.1vw, 15px);
+      letter-spacing:.01em; color:var(--fg-soft);
+    }
+    .society-body{
+      margin-top:clamp(28px, 3.6vw, 44px);
+      display:flex; flex-direction:column; gap:1.25em;
+      font-size:clamp(15.5px, 1.2vw, 18px); line-height:1.65;
+      letter-spacing:-.006em; color:var(--fg); text-wrap:pretty;
+    }
+    .society-motto{
+      margin-top:.5em; padding-top:1.2em; border-top:1px solid var(--rule);
+      font-size:clamp(20px, 1.8vw, 26px); line-height:1.4;
+      letter-spacing:0; color:var(--fg);
+    }
+    .society-closing{ font-weight:500; margin-top:.35em; }
+    .society-sign{
+      margin-top:.35em; font-size:clamp(14px, 1.1vw, 16px);
+      line-height:1.55; color:var(--fg-soft);
+    }
+
+    @media (max-width:900px){
+      .veil{
+        background:
+          linear-gradient(to bottom, rgba(242,240,236,.72) 0%, rgba(242,240,236,.18) 24%, rgba(242,240,236,.18) 76%, rgba(242,240,236,.74) 100%),
+          radial-gradient(100% 80% at 50% 48%, rgba(242,240,236,0) 0%, rgba(242,240,236,.40) 100%),
+          rgba(242,240,236,.24);
+      }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(104px, calc(env(safe-area-inset-top, 0px) + 92px));
+        right:0; width:clamp(198px, 30.8vw, 319px);
+      }
+    }
+
+    @media (max-width:720px){
+      .nav a:not(.pill){ display:none; }
+      .mark{ font-size:14px; }
+      .mark-logo{ height:72px; }
+      .nav .pill{ height:38px; padding:0 16px; font-size:13.5px; }
+      h1{ max-width:12ch; font-size:clamp(30px, 9.8vw, 52px); }
+      main:nth-of-type(1) > section:nth-of-type(1) > h1:nth-of-type(1){
+        font-size:clamp(27px, 8.82vw, 46.8px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap:12px 16px; max-width:100%; font-size:clamp(19px, 5.2vw, 28px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(13px, 3.6vw, 17px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        max-width:100%; gap:10px; font-size:clamp(20px, 5.8vw, 30px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(13.5px, 3.8vw, 16px); max-width:38ch;
+      }
+      .sub{ font-size:15px; max-width:34ch; }
+      .panel{
+        padding:max(92px, calc(env(safe-area-inset-top, 0px) + 76px)) 18px max(88px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+      }
+      .foot{ font-size:11px; flex-direction:column; gap:2px; max-width:min(100%, 40ch); }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(84px, calc(env(safe-area-inset-top, 0px) + 72px));
+        right:0; width:clamp(141px, 37.4vw, 202px);
+      }
+    }
+
+    @media (max-width:420px){
+      .mark-star{ display:none; }
+      .nav .pill{ height:36px; padding:0 14px; font-size:13px; }
+      h1{ max-width:11ch; font-size:clamp(28px, 10.5vw, 40px); }
+      main:nth-of-type(1) > section:nth-of-type(1) > h1:nth-of-type(1){
+        font-size:clamp(25.2px, 9.45vw, 36px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        max-width:100%; font-size:clamp(18px, 5.2vw, 22px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(12.5px, 3.6vw, 15px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        max-width:100%; font-size:clamp(18px, 5.5vw, 24px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(13px, 3.6vw, 14.5px); max-width:34ch;
+      }
+      .eyebrow{ font-size:11px; letter-spacing:.04em; max-width:28ch; }
+      .cta .pill{ width:100%; max-width:280px; height:44px; padding:0 20px; font-size:14px; }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(80px, calc(env(safe-area-inset-top, 0px) + 68px));
+        right:0; width:141px;
+      }
+    }
+
+    @media (max-height:520px) and (orientation:landscape){
+      .panel{
+        padding:max(72px, calc(env(safe-area-inset-top, 0px) + 56px)) 24px max(64px, calc(env(safe-area-inset-bottom, 0px) + 48px));
+      }
+      h1{ font-size:clamp(28px, 8vh, 44px); }
+      main:nth-of-type(1) > section:nth-of-type(1) > h1:nth-of-type(1){
+        font-size:clamp(25.2px, 7.2vh, 39.6px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+        gap:10px 18px; font-size:clamp(16px, 4.5vh, 24px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(11.5px, 3vh, 15px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        gap:8px; font-size:clamp(17px, 4.8vh, 26px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(12px, 3.2vh, 15px); max-width:56ch;
+      }
+      .sub{ margin-top:12px; font-size:14px; }
+      .cta{ margin-top:16px; }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(68px, calc(env(safe-area-inset-top, 0px) + 56px));
+        right:0; width:clamp(158px, 48.4vh, 246px);
+      }
+    }
+
+    .contact-page{
+      position:fixed; inset:0; z-index:70;
+      display:flex; align-items:flex-start; justify-content:center;
+      padding:max(28px, calc(env(safe-area-inset-top, 0px) + 20px)) clamp(16px, 4vw, 48px) max(36px, calc(env(safe-area-inset-bottom, 0px) + 28px));
+      background:rgba(242, 240, 236, .95);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      overflow-y:auto;
+      opacity:0; visibility:hidden;
+      transform:translateY(22px);
+      transition:opacity .65s var(--ease), transform .65s var(--ease), visibility .65s;
+    }
+    .contact-page.is-open{
+      opacity:1; visibility:visible; transform:translateY(0);
+    }
+    .contact-card{
+      width:100%; max-width:680px; margin:auto 0;
+      padding:clamp(24px, 4vw, 44px);
+      background:rgba(255, 255, 255, .64);
+      border:1px solid var(--rule);
+      border-radius:24px;
+      box-shadow:0 24px 60px rgba(13, 12, 11, .08);
+    }
+    .contact-head{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      margin-bottom:clamp(20px, 3vw, 28px);
+      padding-bottom:clamp(16px, 2.2vw, 22px);
+      border-bottom:1px solid var(--rule);
+    }
+    .contact-head-brand{
+      display:flex; align-items:flex-start; gap:clamp(12px, 2vw, 20px);
+      min-width:0;
+    }
+    .contact-logo{
+      display:block; height:clamp(54px, 7vw, 76px); width:auto;
+      flex-shrink:0; object-fit:contain;
+    }
+    .contact-kicker{
+      font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--fg-soft); margin-bottom:8px;
+    }
+    .contact-title{
+      font-weight:400; font-size:clamp(28px, 3.8vw, 44px);
+      line-height:1.06; letter-spacing:-.03em; color:var(--fg);
+    }
+    .contact-sub{
+      margin-top:8px; font-size:14.5px; line-height:1.5; color:var(--fg-soft);
+    }
+    .contact-close{
+      flex-shrink:0; display:inline-flex; align-items:center; justify-content:center;
+      width:40px; height:40px; border-radius:999px;
+      border:1px solid var(--rule); background:transparent; color:var(--fg);
+      cursor:pointer; font-size:20px; line-height:1;
+      transition:background .25s var(--ease), transform .25s var(--ease);
+    }
+    .contact-close:hover, .contact-close:focus-visible{
+      background:rgba(13, 12, 11, .07); transform:translateY(-1px);
+    }
+    .contact-close:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+
+    .contact-form{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:16px 18px;
+    }
+    .contact-field{
+      display:flex; flex-direction:column; gap:7px;
+    }
+    .contact-field.is-full{ grid-column:1 / -1; }
+    .contact-field label{
+      font-size:12.5px; font-weight:500; letter-spacing:.02em; color:var(--fg);
+    }
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea{
+      width:100%; padding:12px 14px;
+      font-family:inherit; font-size:14.5px; line-height:1.45;
+      color:var(--fg); background:rgba(255, 255, 255, .86);
+      border:1px solid var(--rule); border-radius:12px;
+      transition:border-color .25s var(--ease), background-color .25s var(--ease);
+    }
+    .contact-field textarea{ resize:vertical; min-height:76px; }
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus{
+      outline:none; border-color:var(--fg); background:#fff;
+    }
+    .contact-actions{
+      grid-column:1 / -1;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      gap:12px 18px; margin-top:6px;
+    }
+    .contact-actions .pill{
+      cursor:pointer; height:46px; padding:0 26px; font-family:inherit;
+    }
+    .contact-actions .pill:disabled{
+      opacity:.55; cursor:wait; transform:none;
+    }
+    .contact-crm-note{
+      font-size:12px; color:var(--fg-soft); letter-spacing:.01em;
+    }
+    .contact-feedback{
+      grid-column:1 / -1; min-height:20px;
+      font-size:13.5px; line-height:1.45; color:var(--fg);
+    }
+    .contact-feedback.is-error{ color:#8b1e1e; }
+    @media (max-width:640px){
+      .contact-form{ grid-template-columns:1fr; }
+      .contact-actions{ flex-direction:column; align-items:stretch; }
+      .contact-actions .pill{ width:100%; }
+    }
+
+    .student-card{ max-width:840px; }
+    .student-section{
+      grid-column:1 / -1;
+      margin-top:8px; padding-top:14px;
+      border-top:1px solid var(--rule);
+      font-size:13px; font-weight:500; letter-spacing:.05em; text-transform:uppercase;
+      color:var(--fg);
+    }
+    .student-section:first-child{ margin-top:0; padding-top:0; border-top:none; }
+    .student-inline{
+      display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+      font-size:14px; color:var(--fg-soft);
+    }
+    .student-inline input{
+      width:84px; padding:8px 10px; text-align:center;
+    }
+    .contact-field input[type="file"]{
+      padding:9px 12px; font-size:13px; cursor:pointer;
+      background:rgba(255, 255, 255, .72);
+    }
+    .file-hint{
+      font-size:12px; color:var(--fg-soft); line-height:1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="boot" id="boot">
+    <div class="bar"><i id="bootBar"></i></div>
+    <p id="bootPct">LOADING 0%</p>
+  </div>
+
+  <div class="stage">
+    <video id="clip" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="veil"></div>
+    <div class="grain"></div>
+  </div>
+
+  <i class="meter" id="meter"></i>
+
+  <header class="chrome">
+    <div class="mark"><img class="mark-logo" src="assets/aistudio/IMG-20260416-WA0004_transparent.png" alt="VRRV Family Vasudha Foundation" /></div>
+    <nav class="nav">
+      <a class="pill" href="#order">Contact</a>
+    </nav>
+  </header>
+
+  <main class="panels">
+    <section class="panel" data-panel>
+      <img class="founder-portrait" src="assets/aistudio/founder_3d_transparent.png" alt="Sri Mantena Venkata Ramaraju" />
+      <h1>VRRV Family Vasudha Foundation</h1>
+      <p class="sub"><span class="sub-te" lang="te">సర్వేజనా సుఖినోభవంతు</span>&lsquo;Sarvejana sukhino Bhavanthu&rsquo; &mdash; May all be happy. It is my deep wish that the ancient motto finds resonance in us all.</p>
+      <div class="cta"><a class="pill" href="#scroll-down" aria-label="Scroll down"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="23" /><polyline points="6 17 12 23 18 17" /></svg></a></div>
+    </section>
+
+    <section class="panel" data-panel>
+      <p class="eyebrow">Across the studio</p>
+      <h1>
+        <span class="pillar"><span>Aashraya</span><span class="pillar-te" lang="te">ఆశ్రయ</span></span>
+        <span class="pillar"><span>Aadarana</span><span class="pillar-te" lang="te">ఆదరణ</span></span>
+        <span class="pillar"><span>Aalayam</span><span class="pillar-te" lang="te">ఆలయం</span></span>
+        <span class="pillar"><span>Akshaya</span><span class="pillar-te" lang="te">అక్షయ</span></span>
+        <span class="pillar"><span>Aarogyam</span><span class="pillar-te" lang="te">ఆరోగ్యం</span></span>
+        <span class="pillar"><span>Aksharam</span><span class="pillar-te" lang="te">అక్షరం</span></span>
+      </h1>
+      <p class="sub"><span class="sub-lead">Services &amp; Humanitarian Initiatives</span>Guided by the vision of Chairman &amp; Managing Director Sri Mantena Venkata Rama Raju, Vasudha Foundation conducts purposeful seva initiatives across communities to protect, uplift, and empower vulnerable lives.</p>
+      <div class="cta">
+        <a class="pill" href="#visit">Students</a>
+        <a class="pill" href="#scroll-next" aria-label="Scroll down"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="23" /><polyline points="6 17 12 23 18 17" /></svg></a>
+      </div>
+    </section>
+
+    <section class="panel" data-panel>
+      <p class="eyebrow">The surface</p>
+      <h1>
+        <span class="dedication-title">Sri Mantena Venkata Ramaraju&apos;s Sankalpa &amp; Family Dedication</span>
+        <span class="dedication-quote">&ldquo;Following in his footsteps, the whole family feels that it&apos;s their good fortune to be of service to people. The teams and partners running the Foundation&apos;s branches deserve the highest appreciation for their tireless, selfless service to humanity.&rdquo;</span>
+      </h1>
+      <p class="sub">Custom surface shaders whipped every morning, spread to the edge and weighed by the quarter pound.</p>
+      <div class="cta">
+        <a class="pill" href="#order">Patients</a>
+        <a class="pill" href="#scroll-essay" aria-label="Scroll down"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="23" /><polyline points="6 17 12 23 18 17" /></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>&copy; Vasudha Pharma Chem Limited</span>
+    <nav class="foot-social" aria-label="Social media">
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+      </a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </nav>
+  </footer>
+
+  <div class="track">
+    <article class="society-essay">
+      <div class="society-inner">
+        <h2 class="society-title">We&rsquo;re for Society</h2>
+        <p class="society-byline">Sri Mantena Venkata Ramaraju &bull; Founder, Chairman &amp; Managing Director</p>
+
+        <div class="society-body">
+          <p>Progress depends on rulers and the ruled working in harmony. If everybody depends on government for everything, then both the government and citizens lose out.</p>
+
+          <p>We are social animals. Those who have overcome problems, earned and created wealth should share some of that with the rest of society. They should have a knack for understanding society&rsquo;s problems. We should help out.</p>
+
+          <p>Many people in society are doing their bit for society. There are organizations, too. The stories of our ancients are inspiration for all that.</p>
+
+          <p>We all have a responsibility to look after people, especially elders and children. The help need not be monetary; a soothing word in difficult times will do. We could contribute our labour. Encouraging them will also do. By all these, we can relate to them.</p>
+
+          <p>If you are in a technical field or industry, you could encourage entrepreneurs. Your life story, your suggestions, based on your own journey, will help them. They will save time and money if the budding industrialists know how you weathered the problems.</p>
+
+          <p>We have to work with discipline and determination. Patience, cooperation and sacrifice &mdash; all these virtues will help in taking us forward. Without wasting time, if we spend our lives in good thoughts, our lives will be blessed.</p>
+
+          <p>We have not got this life because we desired it. Human beings are endowed with discrimination, but we are using it for our own selfish purposes. We are spoiling nature, harming many species.</p>
+
+          <p>In addition to our family responsibilities, we have to make it our second nature to reach out to others in need, without expecting anything in return.</p>
+
+          <p>Let&rsquo;s hope for a change in society. Let&rsquo;s hope people will work in unison.</p>
+
+          <p class="society-motto" lang="te">సర్వేజనా సుఖినోభవంతు</p>
+
+          <p>&lsquo;Sarvejana sukhino Bhavanthu&rsquo; &mdash; May all be happy. It is my deep wish that the ancient motto finds resonance in us all.</p>
+
+          <p>There should be a time when we all think about others&rsquo; welfare. Let&rsquo;s pray that all good people will be free of troubles. Let&rsquo;s contribute our mite.</p>
+
+          <p class="society-closing">Let&rsquo;s love nature... let&rsquo;s serve society.</p>
+
+          <p class="society-sign">&mdash; Mantena Venkata Ramaraju<br />Founder, Chairman &amp; Managing Director</p>
+        </div>
+        <div class="scroll-top-cta">
+          <a class="pill scroll-top-pill" href="#scroll-top" id="scrollTopBtn" aria-label="Scroll back to top"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="24" x2="12" y2="5" /><polyline points="6 11 12 5 18 11" /></svg></a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="contact-page" id="contactPage" aria-hidden="true" aria-labelledby="contactTitle" role="dialog" aria-modal="true">
+    <div class="contact-card">
+      <div class="contact-head">
+        <div class="contact-head-brand">
+          <img class="contact-logo" src="assets/aistudio/IMG-20260416-WA0004_transparent.png" alt="VRRV Family Vasudha Foundation" />
+          <div>
+            <p class="contact-kicker">VRRV Family Vasudha Foundation</p>
+            <h2 class="contact-title" id="contactTitle">Contact Us</h2>
+            <p class="contact-sub">Share your details below and select your representative reference.</p>
+          </div>
+        </div>
+        <button class="contact-close" type="button" id="contactClose" aria-label="Close contact page">&times;</button>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="contact-field">
+          <label for="contactName">Name</label>
+          <input id="contactName" name="name" type="text" required autocomplete="name" placeholder="Full name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="contactPhone">Phone Number</label>
+          <input id="contactPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="contactEmail">Email ID</label>
+          <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="contactAddress">Address</label>
+          <textarea id="contactAddress" name="address" rows="2" required autocomplete="street-address" placeholder="Street address, city, state, postal code"></textarea>
+        </div>
+
+        <div class="contact-field">
+          <label for="contactThroughSelect">Contact Through (Select Name)</label>
+          <select id="contactThroughSelect" name="contactThroughId" required>
+            <option value="">Loading representatives...</option>
+          </select>
+        </div>
+
+        <div class="contact-field">
+          <label for="contactRefName">Representative Reference Name</label>
+          <input id="contactRefName" name="representativeName" type="text" required placeholder="Select above or enter name" />
+        </div>
+
+        <div class="contact-actions">
+          <button class="pill" type="submit" id="contactSubmit">Submit Inquiry</button>
+          <span class="contact-crm-note" id="contactCrmNote">Zoho CRM integration</span>
+        </div>
+
+        <p class="contact-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-page" id="studentPage" aria-hidden="true" aria-labelledby="studentTitle" role="dialog" aria-modal="true">
+    <div class="contact-card student-card">
+      <div class="contact-head">
+        <div class="contact-head-brand">
+          <img class="contact-logo" src="assets/aistudio/IMG-20260416-WA0004_transparent.png" alt="VRRV Family Vasudha Foundation" />
+          <div>
+            <p class="contact-kicker">VRRV Family Vasudha Foundation</p>
+            <h2 class="contact-title" id="studentTitle">Student Application Form</h2>
+            <p class="contact-sub">Document &amp; Details Collection for Educational Assistance. Please fill all fields carefully and attach photocopies of required documents.</p>
+          </div>
+        </div>
+        <button class="contact-close" type="button" id="studentClose" aria-label="Close student application form">&times;</button>
+      </div>
+
+      <form class="contact-form" id="studentForm">
+        <div class="student-section">1. Personal Details</div>
+
+        <div class="contact-field is-full">
+          <label for="stName">Full Name of Student</label>
+          <input id="stName" name="studentName" type="text" required autocomplete="name" placeholder="Student full name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stDob">Date of Birth (DD/MM/YYYY)</label>
+          <input id="stDob" name="studentDob" type="text" required placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stGender">Gender</label>
+          <select id="stGender" name="studentGender" required>
+            <option value="">Select gender...</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="contact-field">
+          <label for="stAadhaar">Aadhaar Number</label>
+          <input id="stAadhaar" name="studentAadhaar" type="text" required inputmode="numeric" maxlength="14" placeholder="12-digit Aadhaar number" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stMobile">Mobile</label>
+          <input id="stMobile" name="studentMobile" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docAadhaar">Attach Aadhaar Card Photocopy</label>
+          <input id="docAadhaar" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintAadhaar">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">2. Academic Details (SSC &amp; Current)</div>
+
+        <div class="contact-field">
+          <label for="stSscMarks">SSC Marks Memo / Percentage / Grade</label>
+          <input id="stSscMarks" name="sscMarks" type="text" required placeholder="e.g., 92% or 9.5 CGPA" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stSscYear">Year of Passing SSC</label>
+          <input id="stSscYear" name="sscYear" type="text" required inputmode="numeric" maxlength="4" placeholder="YYYY" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stSscBoard">Board</label>
+          <input id="stSscBoard" name="sscBoard" type="text" required placeholder="e.g., SSC / CBSE / ICSE" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stCourse">Current Course / Class</label>
+          <input id="stCourse" name="currentCourse" type="text" required placeholder="e.g., B.Tech / Degree / Masters" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stYearSem">Year / Semester</label>
+          <input id="stYearSem" name="currentYearSem" type="text" required placeholder="e.g., 2nd Year / Sem 4" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stInstitution">Name of College / School</label>
+          <input id="stInstitution" name="institutionName" type="text" required placeholder="College or school name" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="stBonafideYears">Bonafide / Study Certificate</label>
+          <div class="student-inline">
+            <span>Bonafide / Study Certificate covering last</span>
+            <input id="stBonafideYears" name="bonafideYears" type="number" min="1" max="20" required placeholder="0" />
+            <span>years</span>
+          </div>
+        </div>
+
+        <div class="contact-field">
+          <label for="docMarksLists">Attach SSC to Masters All Marks Lists</label>
+          <input id="docMarksLists" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple required />
+          <span class="file-hint" id="hintMarksLists">Select one or more PDF/image files (max 5 MB each)</span>
+        </div>
+
+        <div class="contact-field">
+          <label for="docBonafide">Attach Bonafide / Study Certificate</label>
+          <input id="docBonafide" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintBonafide">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">3. Bank Details (Aadhaar Linked Account)</div>
+
+        <div class="contact-field">
+          <label for="stBankName">Bank Name</label>
+          <input id="stBankName" name="bankName" type="text" required placeholder="Bank name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stBankBranch">Branch</label>
+          <input id="stBankBranch" name="bankBranch" type="text" required placeholder="Branch name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stBankAcc">Account Number</label>
+          <input id="stBankAcc" name="bankAccountNumber" type="text" required inputmode="numeric" placeholder="Aadhaar-linked account number" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stIfsc">IFSC</label>
+          <input id="stIfsc" name="bankIfsc" type="text" required maxlength="11" placeholder="e.g., SBIN0001234" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docPassbook">Attach First Page of Passbook / Cancelled Cheque</label>
+          <input id="docPassbook" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintPassbook">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">4. Income &amp; Other Certificates</div>
+
+        <div class="contact-field">
+          <label for="stIncome">Family Annual Income (&#8377;)</label>
+          <input id="stIncome" name="annualIncome" type="text" required placeholder="Annual income amount" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stIncomeNo">Income Certificate No</label>
+          <input id="stIncomeNo" name="incomeCertNo" type="text" required placeholder="Certificate number" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="stIncomeIssued">Income Certificate Issued By / Date</label>
+          <input id="stIncomeIssued" name="incomeCertIssued" type="text" required placeholder="Issuing authority and date (DD/MM/YYYY)" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docIncomeCert">Attach Income Certificate</label>
+          <input id="docIncomeCert" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintIncomeCert">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">5. Parent / Guardian &amp; Reference</div>
+
+        <div class="contact-field">
+          <label for="stGuardianName">Parent / Guardian Name</label>
+          <input id="stGuardianName" name="guardianName" type="text" required placeholder="Full name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="stGuardianMobile">Parent / Guardian Mobile</label>
+          <input id="stGuardianMobile" name="guardianMobile" type="tel" required placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="studentRefSelect">Reference Representative (Select Name)</label>
+          <select id="studentRefSelect" name="referenceId" required>
+            <option value="">Loading representatives...</option>
+          </select>
+        </div>
+
+        <div class="contact-field">
+          <label for="studentRefName">Reference Representative Name</label>
+          <input id="studentRefName" name="referenceName" type="text" required placeholder="Select above or enter name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="studentRefNumber">Reference Representative Number</label>
+          <input id="studentRefNumber" name="referenceNumber" type="tel" required placeholder="Representative phone number" />
+        </div>
+
+        <div class="contact-actions">
+          <button class="pill" type="submit" id="studentSubmit">Submit Application</button>
+          <span class="contact-crm-note" id="studentCrmNote">Zoho CRM integration</span>
+        </div>
+
+        <p class="contact-feedback" id="studentFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-page" id="patientPage" aria-hidden="true" aria-labelledby="patientTitle" role="dialog" aria-modal="true">
+    <div class="contact-card student-card">
+      <div class="contact-head">
+        <div class="contact-head-brand">
+          <img class="contact-logo" src="assets/aistudio/IMG-20260416-WA0004_transparent.png" alt="VRRV Family Vasudha Foundation" />
+          <div>
+            <p class="contact-kicker">VRRV Family Vasudha Foundation</p>
+            <h2 class="contact-title" id="patientTitle">Patient Application Form</h2>
+            <p class="contact-sub">Document &amp; Details Collection for Medical Assistance. Please fill all fields carefully and attach photocopies of required documents.</p>
+          </div>
+        </div>
+        <button class="contact-close" type="button" id="patientClose" aria-label="Close patient application form">&times;</button>
+      </div>
+
+      <form class="contact-form" id="patientForm">
+        <div class="student-section">1. Personal Details</div>
+
+        <div class="contact-field is-full">
+          <label for="ptName">Full Name of Patient</label>
+          <input id="ptName" name="patientName" type="text" required autocomplete="name" placeholder="Patient full name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptDob">Date of Birth (DD/MM/YYYY)</label>
+          <input id="ptDob" name="patientDob" type="text" required placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptGender">Gender</label>
+          <select id="ptGender" name="patientGender" required>
+            <option value="">Select gender...</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="contact-field">
+          <label for="ptAadhaar">Aadhaar Number</label>
+          <input id="ptAadhaar" name="patientAadhaar" type="text" required inputmode="numeric" maxlength="14" placeholder="12-digit Aadhaar number" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptMobile">Mobile</label>
+          <input id="ptMobile" name="patientMobile" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docPtAadhaar">Attach Aadhaar Card Photocopy</label>
+          <input id="docPtAadhaar" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintPtAadhaar">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">2. Medical &amp; Discharge Summary Details</div>
+
+        <div class="contact-field is-full">
+          <label for="ptHospital">Name of Hospital / Medical Center</label>
+          <input id="ptHospital" name="hospitalName" type="text" required placeholder="Hospital name and location" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="ptDiagnosis">Diagnosis / Treatment Details</label>
+          <input id="ptDiagnosis" name="diagnosis" type="text" required placeholder="Medical condition or procedure" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptAdmDate">Admission Date (DD/MM/YYYY)</label>
+          <input id="ptAdmDate" name="admissionDate" type="text" required placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptDisDate">Discharge Date (DD/MM/YYYY)</label>
+          <input id="ptDisDate" name="dischargeDate" type="text" required placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptDoctor">Doctor / Specialist Name</label>
+          <input id="ptDoctor" name="doctorName" type="text" required placeholder="Treating physician name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptCost">Estimated / Total Treatment Expense (&#8377;)</label>
+          <input id="ptCost" name="treatmentCost" type="text" required placeholder="Amount in INR" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docPtDischarge">Attach Discharge Summary &amp; Medical Reports</label>
+          <input id="docPtDischarge" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple required />
+          <span class="file-hint" id="hintPtDischarge">Select one or more PDF/image files (max 5 MB each)</span>
+        </div>
+
+        <div class="student-section">3. Bank Details (Aadhaar Linked Account)</div>
+
+        <div class="contact-field">
+          <label for="ptBankName">Bank Name</label>
+          <input id="ptBankName" name="bankName" type="text" required placeholder="Bank name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptBankBranch">Branch</label>
+          <input id="ptBankBranch" name="bankBranch" type="text" required placeholder="Branch name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptBankAcc">Account Number</label>
+          <input id="ptBankAcc" name="bankAccountNumber" type="text" required inputmode="numeric" placeholder="Aadhaar-linked account number" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptIfsc">IFSC</label>
+          <input id="ptIfsc" name="bankIfsc" type="text" required maxlength="11" placeholder="e.g., SBIN0001234" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docPtPassbook">Attach First Page of Passbook / Cancelled Cheque</label>
+          <input id="docPtPassbook" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintPtPassbook">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">4. Income &amp; Other Certificates</div>
+
+        <div class="contact-field">
+          <label for="ptIncome">Family Annual Income (&#8377;)</label>
+          <input id="ptIncome" name="annualIncome" type="text" required placeholder="Annual income amount" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptIncomeNo">Income Certificate No</label>
+          <input id="ptIncomeNo" name="incomeCertNo" type="text" required placeholder="Certificate number" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="ptIncomeIssued">Income Certificate Issued By / Date</label>
+          <input id="ptIncomeIssued" name="incomeCertIssued" type="text" required placeholder="Issuing authority and date (DD/MM/YYYY)" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="docPtIncomeCert">Attach Income Certificate</label>
+          <input id="docPtIncomeCert" type="file" accept=".pdf,image/jpeg,image/png,image/webp" required />
+          <span class="file-hint" id="hintPtIncomeCert">PDF or image (max 5 MB)</span>
+        </div>
+
+        <div class="student-section">5. Attender / Family &amp; Reference</div>
+
+        <div class="contact-field">
+          <label for="ptGuardianName">Attender / Guardian Name</label>
+          <input id="ptGuardianName" name="guardianName" type="text" required placeholder="Full name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="ptGuardianMobile">Attender / Guardian Mobile</label>
+          <input id="ptGuardianMobile" name="guardianMobile" type="tel" required placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="contact-field is-full">
+          <label for="patientRefSelect">Reference Representative (Select Name)</label>
+          <select id="patientRefSelect" name="referenceId" required>
+            <option value="">Loading representatives...</option>
+          </select>
+        </div>
+
+        <div class="contact-field">
+          <label for="patientRefName">Reference Representative Name</label>
+          <input id="patientRefName" name="referenceName" type="text" required placeholder="Select above or enter name" />
+        </div>
+
+        <div class="contact-field">
+          <label for="patientRefNumber">Reference Representative Number</label>
+          <input id="patientRefNumber" name="referenceNumber" type="tel" required placeholder="Representative phone number" />
+        </div>
+
+        <div class="contact-actions">
+          <button class="pill" type="submit" id="patientSubmit">Submit Application</button>
+          <span class="contact-crm-note" id="patientCrmNote">Zoho CRM integration</span>
+        </div>
+
+        <p class="contact-feedback" id="patientFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // Foundation reveal clip: 1920x1080, 24fps, all-intra (every frame is a keyframe) so
+      // scroll scrubbing can land on an exact frame instantly without inter-frame decode stalls.
+      var VIDEO_URL = "/assets/aistudio/foundation_page_bg_allintra.mp4";
+
+      var clip = document.getElementById("clip");
+      var boot = document.getElementById("boot");
+      var bootBar = document.getElementById("bootBar");
+      var bootPct = document.getElementById("bootPct");
+      var meter = document.getElementById("meter");
+      var panels = [].slice.call(document.querySelectorAll("[data-panel]"));
+
+      // [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd] in 0..1 page progress.
+      // Gaps between one panel's fadeOutEnd and the next's fadeInStart are deliberate
+      // dead zones — video only — so two panels are never readable at the same time.
+      var CUES = [
+        [0.00, 0.00, 0.12, 0.18],
+        [0.26, 0.32, 0.42, 0.48],
+        [0.55, 0.61, 0.68, 0.73]
+      ];
+      var DRIFT = 22;
+
+      function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+      function smooth(t){ return t * t * (3 - 2 * t); }
+      function ramp(p, a, b){
+        if (b <= a) return p >= b ? 1 : 0;
+        return smooth(clamp((p - a) / (b - a), 0, 1));
+      }
+
+      var progress = 0;
+      var seekTo = 0;
+      var seekAt = 0;
+      var duration = 0;
+      var ready = false;
+      var started = false;
+      var attached = false;
+
+      function readScroll(){
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress = max > 0 ? clamp(window.pageYOffset / max, 0, 1) : 0;
+        if (duration) seekTo = progress * duration;
+      }
+
+      function paint(){
+        meter.style.transform = "scaleX(" + progress + ")";
+        for (var i = 0; i < panels.length; i++){
+          var el = panels[i];
+          var c = CUES[i];
+          var enter = ramp(progress, c[0], c[1]);
+          var leave = ramp(progress, c[2], c[3]);
+          var o = enter * (1 - leave);
+          var y = (1 - enter) * DRIFT - leave * DRIFT;
+          el.style.opacity = o;
+          el.style.transform = "translate3d(0," + y + "px,0)";
+          el.style.pointerEvents = o > 0.6 ? "auto" : "none";
+          el.setAttribute("aria-hidden", o > 0.6 ? "false" : "true");
+        }
+      }
+
+      function frame(){
+        if (ready && duration){
+          var gap = seekTo - seekAt;
+          if (Math.abs(gap) > 0.0008){
+            seekAt += gap * 0.115; // easing factor — do not change
+            if (clip.readyState >= 2 && !clip.seeking){
+              try { clip.currentTime = seekAt; } catch (e) {}
+            }
+          }
+        }
+        paint();
+        requestAnimationFrame(frame);
+      }
+
+      function setProgress(f){
+        var p = clamp(f, 0, 1);
+        bootBar.style.transform = "scaleX(" + p + ")";
+        bootPct.textContent = "LOADING " + Math.round(p * 100) + "%";
+      }
+
+      function start(){
+        if (started) return;
+        started = true;
+        ready = true;
+        boot.classList.add("done");
+        readScroll();
+        seekAt = seekTo;
+      }
+
+      function attach(src){
+        if (attached) return;
+        attached = true;
+        clip.addEventListener("loadedmetadata", function(){
+          duration = clip.duration || 0;
+          clip.pause();
+          readScroll();
+          seekAt = seekTo;
+          try { clip.currentTime = seekAt; } catch (e) {}
+        });
+        clip.addEventListener("loadeddata", start);
+        clip.addEventListener("canplaythrough", start);
+        clip.addEventListener("error", start);
+        clip.src = src;
+        clip.load();
+        setTimeout(start, 12000);
+      }
+
+      // Fetch the mp4 into a fully buffered Blob first: seeking inside an in-memory Blob
+      // is near-instant, whereas HTTP range requests over the network turn scrubbing into a slideshow.
+      function preload(){
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var bail = setTimeout(function(){
+          if (!attached){
+            if (ctrl) ctrl.abort();
+            setProgress(1);
+            attach(VIDEO_URL);
+          }
+        }, 30000);
+
+        fetch(VIDEO_URL, ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function(res){
+            if (!res.ok || !res.body) throw new Error("stream unavailable");
+            var total = parseInt(res.headers.get("content-length"), 10) || 0;
+            var reader = res.body.getReader();
+            var chunks = [];
+            var got = 0;
+
+            function pump(){
+              return reader.read().then(function(r){
+                if (r.done) return new Blob(chunks, { type:"video/mp4" });
+                chunks.push(r.value);
+                got += r.value.byteLength;
+                setProgress(total ? got / total : Math.min(got / 11.5e6, 0.95));
+                return pump();
+              });
+            }
+            return pump();
+          })
+          .then(function(blob){
+            clearTimeout(bail);
+            setProgress(1);
+            attach(URL.createObjectURL(blob));
+          })
+          .catch(function(){
+            clearTimeout(bail);
+            setProgress(1);
+            attach(VIDEO_URL);
+          });
+      }
+
+      // iOS Safari will not paint video frames until playback has been triggered at least once,
+      // so nudge play() on the first user gesture and pause immediately.
+      function unlock(){
+        var p = clip.play();
+        if (p && p.then) p.then(function(){ clip.pause(); }).catch(function(){});
+        else clip.pause();
+      }
+      ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function(ev){
+        window.addEventListener(ev, unlock, { once:true, passive:true });
+      });
+
+      var scrollAnimId = 0;
+      var contactWaitTimer = 0;
+      var contactNavBtn = document.querySelector("header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)");
+      var studentNavBtn = document.querySelector("main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)");
+      var patientNavBtn = document.querySelector("main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)");
+      var scrollDownBtn = document.querySelector("main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)");
+      var scrollNextBtn = document.querySelector("main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(2)");
+      var scrollEssayBtn = document.querySelector("main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(2)");
+      var scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      var contactPage = document.getElementById("contactPage");
+      var contactClose = document.getElementById("contactClose");
+      var contactForm = document.getElementById("contactForm");
+      var contactName = document.getElementById("contactName");
+      var contactPhone = document.getElementById("contactPhone");
+      var contactEmail = document.getElementById("contactEmail");
+      var contactAddress = document.getElementById("contactAddress");
+      var contactThroughSelect = document.getElementById("contactThroughSelect");
+      var contactRefName = document.getElementById("contactRefName");
+      var contactSubmit = document.getElementById("contactSubmit");
+      var contactCrmNote = document.getElementById("contactCrmNote");
+      var contactFeedback = document.getElementById("contactFeedback");
+
+      var studentPage = document.getElementById("studentPage");
+      var studentClose = document.getElementById("studentClose");
+      var studentForm = document.getElementById("studentForm");
+      var stName = document.getElementById("stName");
+      var studentRefSelect = document.getElementById("studentRefSelect");
+      var studentRefName = document.getElementById("studentRefName");
+      var studentRefNumber = document.getElementById("studentRefNumber");
+      var studentSubmit = document.getElementById("studentSubmit");
+      var studentCrmNote = document.getElementById("studentCrmNote");
+      var studentFeedback = document.getElementById("studentFeedback");
+
+      var patientPage = document.getElementById("patientPage");
+      var patientClose = document.getElementById("patientClose");
+      var patientForm = document.getElementById("patientForm");
+      var ptName = document.getElementById("ptName");
+      var patientRefSelect = document.getElementById("patientRefSelect");
+      var patientRefName = document.getElementById("patientRefName");
+      var patientRefNumber = document.getElementById("patientRefNumber");
+      var patientSubmit = document.getElementById("patientSubmit");
+      var patientCrmNote = document.getElementById("patientCrmNote");
+      var patientFeedback = document.getElementById("patientFeedback");
+
+      var repsLoaded = false;
+
+      function cancelSlowScroll(){
+        if (scrollAnimId){
+          cancelAnimationFrame(scrollAnimId);
+          scrollAnimId = 0;
+        }
+        if (contactWaitTimer){
+          clearTimeout(contactWaitTimer);
+          contactWaitTimer = 0;
+        }
+      }
+
+      function reverseToTopAfterWait(){
+        cancelSlowScroll();
+        contactWaitTimer = setTimeout(function(){
+          contactWaitTimer = 0;
+          slowScrollTo(0, 12000);
+        }, 1000);
+      }
+
+      function easeInOutCubic(t){
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function slowScrollTo(targetFrac, durationMs, onDone){
+        cancelSlowScroll();
+        var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var targetY = Math.round(max * targetFrac);
+        var startY = window.pageYOffset;
+        var delta = targetY - startY;
+        if (Math.abs(delta) < 1){
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          window.scrollTo(0, targetY);
+          readScroll();
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+
+        var startTime = 0;
+        function step(now){
+          if (!startTime) startTime = now;
+          var elapsed = now - startTime;
+          var t = clamp(elapsed / durationMs, 0, 1);
+          var eased = easeInOutCubic(t);
+          window.scrollTo(0, Math.round(startY + delta * eased));
+          readScroll();
+          if (t < 1){
+            scrollAnimId = requestAnimationFrame(step);
+          } else {
+            scrollAnimId = 0;
+            if (typeof onDone === "function") onDone();
+          }
+        }
+        scrollAnimId = requestAnimationFrame(step);
+      }
+
+      function fillSelectWithReps(selectEl, reps){
+        if (!selectEl) return;
+        selectEl.textContent = "";
+
+        var placeholderOpt = document.createElement("option");
+        placeholderOpt.value = "";
+        placeholderOpt.textContent = "Select representative...";
+        selectEl.appendChild(placeholderOpt);
+
+        for (var i = 0; i < reps.length; i++){
+          var rep = reps[i];
+          var opt = document.createElement("option");
+          opt.value = rep.id;
+          var label = rep.role ? rep.name + " (" + rep.role + ")" : rep.name;
+          if (rep.phone) label += " - " + rep.phone;
+          opt.textContent = label;
+          opt.dataset.name = rep.name;
+          opt.dataset.phone = rep.phone || "";
+          selectEl.appendChild(opt);
+        }
+
+        var otherOpt = document.createElement("option");
+        otherOpt.value = "other";
+        otherOpt.textContent = "Other / External Reference";
+        otherOpt.dataset.name = "";
+        otherOpt.dataset.phone = "";
+        selectEl.appendChild(otherOpt);
+      }
+
+      function populateRepresentatives(reps, configured){
+        fillSelectWithReps(contactThroughSelect, reps);
+        fillSelectWithReps(studentRefSelect, reps);
+        fillSelectWithReps(patientRefSelect, reps);
+
+        var note = configured
+          ? "Connected to Zoho CRM"
+          : "Zoho CRM ready — connect Zoho credentials in Secrets for live sync";
+        if (contactCrmNote) contactCrmNote.textContent = note;
+        if (studentCrmNote) studentCrmNote.textContent = note;
+        if (patientCrmNote) patientCrmNote.textContent = note;
+      }
+
+      function loadRepresentatives(){
+        if (repsLoaded) return;
+        repsLoaded = true;
+        fetch("/api/zoho/representatives")
+          .then(function(res){ return res.json(); })
+          .then(function(data){
+            if (data && Array.isArray(data.representatives)){
+              populateRepresentatives(data.representatives, Boolean(data.configured));
+            }
+          })
+          .catch(function(){
+            populateRepresentatives([
+              { id:"rep-chairman-office", name:"Chairman's Office — VRRV Vasudha Foundation", role:"Executive Desk", phone:"" },
+              { id:"rep-seva-coord", name:"Foundation Seva Coordinator", role:"Outreach", phone:"" }
+            ], false);
+          });
+      }
+
+      function openContactPage(){
+        if (!contactPage) return;
+        closeStudentPage();
+        closePatientPage();
+        loadRepresentatives();
+        contactPage.classList.add("is-open");
+        contactPage.setAttribute("aria-hidden", "false");
+        if (contactName){
+          setTimeout(function(){ contactName.focus(); }, 180);
+        }
+      }
+
+      function closeContactPage(){
+        if (!contactPage) return;
+        contactPage.classList.remove("is-open");
+        contactPage.setAttribute("aria-hidden", "true");
+      }
+
+      function openStudentPage(){
+        if (!studentPage) return;
+        closeContactPage();
+        closePatientPage();
+        loadRepresentatives();
+        studentPage.classList.add("is-open");
+        studentPage.setAttribute("aria-hidden", "false");
+        if (stName){
+          setTimeout(function(){ stName.focus(); }, 180);
+        }
+      }
+
+      function closeStudentPage(){
+        if (!studentPage) return;
+        studentPage.classList.remove("is-open");
+        studentPage.setAttribute("aria-hidden", "true");
+      }
+
+      function openPatientPage(){
+        if (!patientPage) return;
+        closeContactPage();
+        closeStudentPage();
+        loadRepresentatives();
+        patientPage.classList.add("is-open");
+        patientPage.setAttribute("aria-hidden", "false");
+        if (ptName){
+          setTimeout(function(){ ptName.focus(); }, 180);
+        }
+      }
+
+      function closePatientPage(){
+        if (!patientPage) return;
+        patientPage.classList.remove("is-open");
+        patientPage.setAttribute("aria-hidden", "true");
+      }
+
+      if (contactNavBtn){
+        contactNavBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          closeContactPage();
+          closeStudentPage();
+          closePatientPage();
+          slowScrollTo(1, 10000, function(){
+            contactWaitTimer = setTimeout(function(){
+              contactWaitTimer = 0;
+              openContactPage();
+            }, 1000);
+          });
+        });
+      }
+
+      if (studentNavBtn){
+        studentNavBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          closeContactPage();
+          closeStudentPage();
+          closePatientPage();
+          slowScrollTo(1, 8000, function(){
+            contactWaitTimer = setTimeout(function(){
+              contactWaitTimer = 0;
+              openStudentPage();
+            }, 1000);
+          });
+        });
+      }
+
+      if (patientNavBtn){
+        patientNavBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          closeContactPage();
+          closeStudentPage();
+          closePatientPage();
+          slowScrollTo(1, 6000, function(){
+            contactWaitTimer = setTimeout(function(){
+              contactWaitTimer = 0;
+              openPatientPage();
+            }, 1000);
+          });
+        });
+      }
+
+      if (contactClose){
+        contactClose.addEventListener("click", function(){
+          closeContactPage();
+          reverseToTopAfterWait();
+        });
+      }
+
+      if (contactPage){
+        contactPage.addEventListener("click", function(e){
+          if (e.target === contactPage){
+            closeContactPage();
+            reverseToTopAfterWait();
+          }
+        });
+      }
+
+      if (contactThroughSelect){
+        contactThroughSelect.addEventListener("change", function(){
+          var sel = contactThroughSelect.options[contactThroughSelect.selectedIndex];
+          if (!sel || !contactRefName) return;
+          if (sel.value === "other"){
+            contactRefName.value = "";
+            contactRefName.focus();
+          } else if (sel.dataset.name){
+            contactRefName.value = sel.dataset.name;
+          }
+        });
+      }
+
+      if (contactForm){
+        contactForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          if (!contactSubmit || !contactFeedback) return;
+
+          var sel = contactThroughSelect ? contactThroughSelect.options[contactThroughSelect.selectedIndex] : null;
+          var payload = {
+            name: contactName ? contactName.value.trim() : "",
+            phone: contactPhone ? contactPhone.value.trim() : "",
+            email: contactEmail ? contactEmail.value.trim() : "",
+            address: contactAddress ? contactAddress.value.trim() : "",
+            contactThroughId: contactThroughSelect ? contactThroughSelect.value : "",
+            contactThroughName: sel && sel.dataset && sel.dataset.name ? sel.dataset.name : (sel ? sel.textContent : ""),
+            representativeName: contactRefName ? contactRefName.value.trim() : ""
+          };
+
+          contactSubmit.disabled = true;
+          contactSubmit.textContent = "Submitting...";
+          contactFeedback.classList.remove("is-error");
+          contactFeedback.textContent = "";
+
+          fetch("/api/zoho/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function(res){
+              return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+            })
+            .then(function(result){
+              if (result.ok && result.data && result.data.ok){
+                contactFeedback.classList.remove("is-error");
+                contactFeedback.textContent = result.data.message || "Thank you. Your inquiry has been submitted.";
+                contactForm.reset();
+              } else {
+                contactFeedback.classList.add("is-error");
+                contactFeedback.textContent = (result.data && result.data.message) || "Unable to submit inquiry. Please check your details.";
+              }
+            })
+            .catch(function(){
+              contactFeedback.classList.add("is-error");
+              contactFeedback.textContent = "Network error while submitting. Please try again.";
+            })
+            .finally(function(){
+              contactSubmit.disabled = false;
+              contactSubmit.textContent = "Submit Inquiry";
+            });
+        });
+      }
+
+      if (studentClose){
+        studentClose.addEventListener("click", function(){
+          closeStudentPage();
+          reverseToTopAfterWait();
+        });
+      }
+
+      if (studentPage){
+        studentPage.addEventListener("click", function(e){
+          if (e.target === studentPage){
+            closeStudentPage();
+            reverseToTopAfterWait();
+          }
+        });
+      }
+
+      if (studentRefSelect){
+        studentRefSelect.addEventListener("change", function(){
+          var sel = studentRefSelect.options[studentRefSelect.selectedIndex];
+          if (!sel || !studentRefName || !studentRefNumber) return;
+          if (sel.value === "other"){
+            studentRefName.value = "";
+            studentRefNumber.value = "";
+            studentRefName.focus();
+          } else {
+            if (sel.dataset.name) studentRefName.value = sel.dataset.name;
+            if (sel.dataset.phone) studentRefNumber.value = sel.dataset.phone;
+          }
+        });
+      }
+
+      function bindFileHint(inputId, hintId, defaultHint){
+        var input = document.getElementById(inputId);
+        var hint = document.getElementById(hintId);
+        if (!input || !hint) return;
+        input.addEventListener("change", function(){
+          if (!input.files || !input.files.length){
+            hint.textContent = defaultHint;
+            return;
+          }
+          var names = [];
+          for (var i = 0; i < input.files.length; i++){
+            names.push(input.files[i].name);
+          }
+          hint.textContent = names.join(", ");
+        });
+      }
+      bindFileHint("docAadhaar", "hintAadhaar", "PDF or image (max 5 MB)");
+      bindFileHint("docMarksLists", "hintMarksLists", "Select one or more PDF/image files (max 5 MB each)");
+      bindFileHint("docBonafide", "hintBonafide", "PDF or image (max 5 MB)");
+      bindFileHint("docPassbook", "hintPassbook", "PDF or image (max 5 MB)");
+      bindFileHint("docIncomeCert", "hintIncomeCert", "PDF or image (max 5 MB)");
+
+      function readFileBase64(category, file){
+        return new Promise(function(resolve, reject){
+          if (file.size > 5 * 1024 * 1024){
+            reject(new Error(file.name + " exceeds the 5 MB file limit."));
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function(){
+            var result = typeof reader.result === "string" ? reader.result : "";
+            var idx = result.indexOf(",");
+            var base64Data = idx >= 0 ? result.slice(idx + 1) : "";
+            resolve({
+              category: category,
+              fileName: file.name,
+              mimeType: file.type || "application/pdf",
+              base64Data: base64Data
+            });
+          };
+          reader.onerror = function(){
+            reject(new Error("Could not read " + file.name));
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (studentForm){
+        studentForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          if (!studentSubmit || !studentFeedback) return;
+
+          var fileInputs = [
+            { cat: "Aadhaar", el: document.getElementById("docAadhaar") },
+            { cat: "Marks_List", el: document.getElementById("docMarksLists") },
+            { cat: "Bonafide_Certificate", el: document.getElementById("docBonafide") },
+            { cat: "Passbook_Cheque", el: document.getElementById("docPassbook") },
+            { cat: "Income_Certificate", el: document.getElementById("docIncomeCert") }
+          ];
+
+          var filePromises = [];
+          for (var i = 0; i < fileInputs.length; i++){
+            var item = fileInputs[i];
+            if (item.el && item.el.files){
+              for (var j = 0; j < item.el.files.length; j++){
+                filePromises.push(readFileBase64(item.cat, item.el.files[j]));
+              }
+            }
+          }
+
+          if (filePromises.length > 10){
+            studentFeedback.classList.add("is-error");
+            studentFeedback.textContent = "Please attach at most 10 document files in total.";
+            return;
+          }
+
+          studentSubmit.disabled = true;
+          studentSubmit.textContent = "Submitting...";
+          studentFeedback.classList.remove("is-error");
+          studentFeedback.textContent = "";
+
+          Promise.all(filePromises)
+            .then(function(attachments){
+              var payload = {
+                studentName: stName ? stName.value.trim() : "",
+                studentDob: (document.getElementById("stDob") || {}).value ? document.getElementById("stDob").value.trim() : "",
+                studentGender: (document.getElementById("stGender") || {}).value || "",
+                studentAadhaar: (document.getElementById("stAadhaar") || {}).value ? document.getElementById("stAadhaar").value.trim() : "",
+                studentMobile: (document.getElementById("stMobile") || {}).value ? document.getElementById("stMobile").value.trim() : "",
+                sscMarks: (document.getElementById("stSscMarks") || {}).value ? document.getElementById("stSscMarks").value.trim() : "",
+                sscYear: (document.getElementById("stSscYear") || {}).value ? document.getElementById("stSscYear").value.trim() : "",
+                sscBoard: (document.getElementById("stSscBoard") || {}).value ? document.getElementById("stSscBoard").value.trim() : "",
+                currentCourse: (document.getElementById("stCourse") || {}).value ? document.getElementById("stCourse").value.trim() : "",
+                currentYearSem: (document.getElementById("stYearSem") || {}).value ? document.getElementById("stYearSem").value.trim() : "",
+                institutionName: (document.getElementById("stInstitution") || {}).value ? document.getElementById("stInstitution").value.trim() : "",
+                bonafideYears: (document.getElementById("stBonafideYears") || {}).value ? document.getElementById("stBonafideYears").value.trim() : "",
+                bankName: (document.getElementById("stBankName") || {}).value ? document.getElementById("stBankName").value.trim() : "",
+                bankBranch: (document.getElementById("stBankBranch") || {}).value ? document.getElementById("stBankBranch").value.trim() : "",
+                bankAccountNumber: (document.getElementById("stBankAcc") || {}).value ? document.getElementById("stBankAcc").value.trim() : "",
+                bankIfsc: (document.getElementById("stIfsc") || {}).value ? document.getElementById("stIfsc").value.trim() : "",
+                annualIncome: (document.getElementById("stIncome") || {}).value ? document.getElementById("stIncome").value.trim() : "",
+                incomeCertNo: (document.getElementById("stIncomeNo") || {}).value ? document.getElementById("stIncomeNo").value.trim() : "",
+                incomeCertIssued: (document.getElementById("stIncomeIssued") || {}).value ? document.getElementById("stIncomeIssued").value.trim() : "",
+                guardianName: (document.getElementById("stGuardianName") || {}).value ? document.getElementById("stGuardianName").value.trim() : "",
+                guardianMobile: (document.getElementById("stGuardianMobile") || {}).value ? document.getElementById("stGuardianMobile").value.trim() : "",
+                referenceId: studentRefSelect ? studentRefSelect.value : "",
+                referenceName: studentRefName ? studentRefName.value.trim() : "",
+                referenceNumber: studentRefNumber ? studentRefNumber.value.trim() : "",
+                attachments: attachments
+              };
+
+              return fetch("/api/zoho/student", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              }).then(function(res){
+                return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+              });
+            })
+            .then(function(result){
+              if (result.ok && result.data && result.data.ok){
+                studentFeedback.classList.remove("is-error");
+                studentFeedback.textContent = result.data.message || "Student application submitted successfully.";
+                studentForm.reset();
+              } else {
+                studentFeedback.classList.add("is-error");
+                studentFeedback.textContent = (result.data && result.data.message) || "Please check all required fields and try again.";
+              }
+            })
+            .catch(function(err){
+              studentFeedback.classList.add("is-error");
+              studentFeedback.textContent = (err && err.message) || "Unable to submit student application right now.";
+            })
+            .finally(function(){
+              studentSubmit.disabled = false;
+              studentSubmit.textContent = "Submit Application";
+            });
+        });
+      }
+
+      if (patientClose){
+        patientClose.addEventListener("click", function(){
+          closePatientPage();
+          reverseToTopAfterWait();
+        });
+      }
+
+      if (patientPage){
+        patientPage.addEventListener("click", function(e){
+          if (e.target === patientPage){
+            closePatientPage();
+            reverseToTopAfterWait();
+          }
+        });
+      }
+
+      if (patientRefSelect){
+        patientRefSelect.addEventListener("change", function(){
+          var sel = patientRefSelect.options[patientRefSelect.selectedIndex];
+          if (!sel || !patientRefName || !patientRefNumber) return;
+          if (sel.value === "other"){
+            patientRefName.value = "";
+            patientRefNumber.value = "";
+            patientRefName.focus();
+          } else {
+            if (sel.dataset.name) patientRefName.value = sel.dataset.name;
+            if (sel.dataset.phone) patientRefNumber.value = sel.dataset.phone;
+          }
+        });
+      }
+
+      bindFileHint("docPtAadhaar", "hintPtAadhaar", "PDF or image (max 5 MB)");
+      bindFileHint("docPtDischarge", "hintPtDischarge", "Select one or more PDF/image files (max 5 MB each)");
+      bindFileHint("docPtPassbook", "hintPtPassbook", "PDF or image (max 5 MB)");
+      bindFileHint("docPtIncomeCert", "hintPtIncomeCert", "PDF or image (max 5 MB)");
+
+      if (patientForm){
+        patientForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          if (!patientSubmit || !patientFeedback) return;
+
+          var fileInputs = [
+            { cat: "Aadhaar", el: document.getElementById("docPtAadhaar") },
+            { cat: "Discharge_Summary", el: document.getElementById("docPtDischarge") },
+            { cat: "Passbook_Cheque", el: document.getElementById("docPtPassbook") },
+            { cat: "Income_Certificate", el: document.getElementById("docPtIncomeCert") }
+          ];
+
+          var filePromises = [];
+          for (var i = 0; i < fileInputs.length; i++){
+            var item = fileInputs[i];
+            if (item.el && item.el.files){
+              for (var j = 0; j < item.el.files.length; j++){
+                filePromises.push(readFileBase64(item.cat, item.el.files[j]));
+              }
+            }
+          }
+
+          if (filePromises.length > 10){
+            patientFeedback.classList.add("is-error");
+            patientFeedback.textContent = "Please attach at most 10 document files in total.";
+            return;
+          }
+
+          patientSubmit.disabled = true;
+          patientSubmit.textContent = "Submitting...";
+          patientFeedback.classList.remove("is-error");
+          patientFeedback.textContent = "";
+
+          Promise.all(filePromises)
+            .then(function(attachments){
+              var payload = {
+                patientName: ptName ? ptName.value.trim() : "",
+                patientDob: (document.getElementById("ptDob") || {}).value ? document.getElementById("ptDob").value.trim() : "",
+                patientGender: (document.getElementById("ptGender") || {}).value || "",
+                patientAadhaar: (document.getElementById("ptAadhaar") || {}).value ? document.getElementById("ptAadhaar").value.trim() : "",
+                patientMobile: (document.getElementById("ptMobile") || {}).value ? document.getElementById("ptMobile").value.trim() : "",
+                hospitalName: (document.getElementById("ptHospital") || {}).value ? document.getElementById("ptHospital").value.trim() : "",
+                diagnosis: (document.getElementById("ptDiagnosis") || {}).value ? document.getElementById("ptDiagnosis").value.trim() : "",
+                admissionDate: (document.getElementById("ptAdmDate") || {}).value ? document.getElementById("ptAdmDate").value.trim() : "",
+                dischargeDate: (document.getElementById("ptDisDate") || {}).value ? document.getElementById("ptDisDate").value.trim() : "",
+                doctorName: (document.getElementById("ptDoctor") || {}).value ? document.getElementById("ptDoctor").value.trim() : "",
+                treatmentCost: (document.getElementById("ptCost") || {}).value ? document.getElementById("ptCost").value.trim() : "",
+                bankName: (document.getElementById("ptBankName") || {}).value ? document.getElementById("ptBankName").value.trim() : "",
+                bankBranch: (document.getElementById("ptBankBranch") || {}).value ? document.getElementById("ptBankBranch").value.trim() : "",
+                bankAccountNumber: (document.getElementById("ptBankAcc") || {}).value ? document.getElementById("ptBankAcc").value.trim() : "",
+                bankIfsc: (document.getElementById("ptIfsc") || {}).value ? document.getElementById("ptIfsc").value.trim() : "",
+                annualIncome: (document.getElementById("ptIncome") || {}).value ? document.getElementById("ptIncome").value.trim() : "",
+                incomeCertNo: (document.getElementById("ptIncomeNo") || {}).value ? document.getElementById("ptIncomeNo").value.trim() : "",
+                incomeCertIssued: (document.getElementById("ptIncomeIssued") || {}).value ? document.getElementById("ptIncomeIssued").value.trim() : "",
+                guardianName: (document.getElementById("ptGuardianName") || {}).value ? document.getElementById("ptGuardianName").value.trim() : "",
+                guardianMobile: (document.getElementById("ptGuardianMobile") || {}).value ? document.getElementById("ptGuardianMobile").value.trim() : "",
+                referenceId: patientRefSelect ? patientRefSelect.value : "",
+                referenceName: patientRefName ? patientRefName.value.trim() : "",
+                referenceNumber: patientRefNumber ? patientRefNumber.value.trim() : "",
+                attachments: attachments
+              };
+
+              return fetch("/api/zoho/patient", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              }).then(function(res){
+                return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+              });
+            })
+            .then(function(result){
+              if (result.ok && result.data && result.data.ok){
+                patientFeedback.classList.remove("is-error");
+                patientFeedback.textContent = result.data.message || "Patient application submitted successfully.";
+                patientForm.reset();
+              } else {
+                patientFeedback.classList.add("is-error");
+                patientFeedback.textContent = (result.data && result.data.message) || "Please check all required fields and try again.";
+              }
+            })
+            .catch(function(err){
+              patientFeedback.classList.add("is-error");
+              patientFeedback.textContent = (err && err.message) || "Unable to submit patient application right now.";
+            })
+            .finally(function(){
+              patientSubmit.disabled = false;
+              patientSubmit.textContent = "Submit Application";
+            });
+        });
+      }
+
+      if (scrollDownBtn){
+        scrollDownBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          slowScrollTo(0.32, 3400);
+        });
+      }
+
+      if (scrollNextBtn){
+        scrollNextBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          slowScrollTo(0.61, 3400);
+        });
+      }
+
+      if (scrollEssayBtn){
+        scrollEssayBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var essay = document.querySelector(".society-essay");
+          var frac = essay ? clamp((essay.offsetTop + 60) / max, 0.76, 1) : 0.82;
+          slowScrollTo(frac, 3400);
+        });
+      }
+
+      if (scrollTopBtn){
+        scrollTopBtn.addEventListener("click", function(e){
+          e.preventDefault();
+          reverseToTopAfterWait();
+        });
+      }
+
+      ["wheel", "touchmove"].forEach(function(ev){
+        window.addEventListener(ev, function(e){
+          if (contactPage && contactPage.classList.contains("is-open") && contactPage.contains(e.target)) return;
+          if (studentPage && studentPage.classList.contains("is-open") && studentPage.contains(e.target)) return;
+          if (patientPage && patientPage.classList.contains("is-open") && patientPage.contains(e.target)) return;
+          cancelSlowScroll();
+        }, { passive:true });
+      });
+      window.addEventListener("keydown", function(e){
+        if (e.key === "Escape"){
+          if (contactPage && contactPage.classList.contains("is-open")){ closeContactPage(); reverseToTopAfterWait(); return; }
+          if (studentPage && studentPage.classList.contains("is-open")){ closeStudentPage(); reverseToTopAfterWait(); return; }
+          if (patientPage && patientPage.classList.contains("is-open")){ closePatientPage(); reverseToTopAfterWait(); return; }
+        }
+        if (contactPage && contactPage.classList.contains("is-open") && contactPage.contains(e.target)) return;
+        if (studentPage && studentPage.classList.contains("is-open") && studentPage.contains(e.target)) return;
+        if (patientPage && patientPage.classList.contains("is-open") && patientPage.contains(e.target)) return;
+        cancelSlowScroll();
+      }, { passive:true });
+      window.addEventListener("pointerdown", function(e){
+        if (contactNavBtn && (e.target === contactNavBtn || contactNavBtn.contains(e.target))) return;
+        if (studentNavBtn && (e.target === studentNavBtn || studentNavBtn.contains(e.target))) return;
+        if (patientNavBtn && (e.target === patientNavBtn || patientNavBtn.contains(e.target))) return;
+        if (scrollDownBtn && (e.target === scrollDownBtn || scrollDownBtn.contains(e.target))) return;
+        if (scrollNextBtn && (e.target === scrollNextBtn || scrollNextBtn.contains(e.target))) return;
+        if (scrollEssayBtn && (e.target === scrollEssayBtn || scrollEssayBtn.contains(e.target))) return;
+        if (scrollTopBtn && (e.target === scrollTopBtn || scrollTopBtn.contains(e.target))) return;
+        if (contactPage && contactPage.classList.contains("is-open") && contactPage.contains(e.target)) return;
+        if (studentPage && studentPage.classList.contains("is-open") && studentPage.contains(e.target)) return;
+        if (patientPage && patientPage.classList.contains("is-open") && patientPage.contains(e.target)) return;
+        cancelSlowScroll();
+      }, { passive:true });
+
+      window.addEventListener("scroll", readScroll, { passive:true });
+      window.addEventListener("resize", readScroll);
+
+      readScroll();
+      paint();
+      preload();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
