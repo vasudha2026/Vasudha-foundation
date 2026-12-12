@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cast &amp; Render — 3D Object Studio</title>
+  <meta name="description" content="Scroll-scrubbed 3D object studio landing page for Cast &amp; Render." />
+  <meta property="og:title" content="Cast &amp; Render — 3D Object Studio" />
+  <meta property="og:description" content="Scroll-scrubbed 3D object studio landing page for Cast &amp; Render." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --fg:#0d0c0b;
+      --fg-soft:rgba(13,12,11,.64);
+      --fg-faint:rgba(13,12,11,.42);
+      --shade:#f2f0ec;
+      --rule:rgba(13,12,11,.16);
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --pill-bg:#0a0908;
+      --pill-fg:#ffffff;
+    }
+
+    *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+    html{ -webkit-text-size-adjust:100%; }
+    body{
+      background:var(--shade);
+      color:var(--fg);
+      font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+      font-weight:400;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .boot{
+      position:fixed; inset:0; z-index:90;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+      background:var(--shade);
+      transition:opacity .7s var(--ease), visibility .7s;
+    }
+    .boot.done{ opacity:0; visibility:hidden; }
+    .boot p{ font-size:12.5px; letter-spacing:.05em; color:var(--fg-faint); }
+    .bar{ width:150px; height:1px; background:var(--rule); overflow:hidden; }
+    .bar i{
+      display:block; height:100%; width:100%;
+      background:var(--fg);
+      transform:scaleX(0); transform-origin:0 50%;
+    }
+
+    .stage{
+      position:fixed; inset:0; z-index:0; overflow:hidden;
+      background:var(--shade);
+    }
+    .stage video{
+      position:absolute; top:50%; left:50%; width:100%; height:100%;
+      transform:translate(-50%,-50%) scale(1.02);
+      object-fit:cover;
+      filter:contrast(1.02);
+      will-change:transform;
+    }
+    .veil{
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        linear-gradient(to bottom, rgba(242,240,236,.62) 0%, rgba(242,240,236,.12) 22%, rgba(242,240,236,.12) 78%, rgba(242,240,236,.66) 100%),
+        radial-gradient(100% 80% at 50% 48%, rgba(242,240,236,0) 0%, rgba(242,240,236,.34) 100%),
+        rgba(242,240,236,.20);
+    }
+    .grain{
+      position:absolute; inset:-50%; opacity:.13; mix-blend-mode:multiply; pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+    }
+
+    .meter{
+      position:fixed; top:0; left:0; z-index:50; height:2px; width:100%;
+      transform:scaleX(0); transform-origin:0 50%;
+      background:var(--fg); opacity:.55;
+    }
+
+    .chrome{
+      position:fixed; left:0; right:0; top:0; z-index:40;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:max(14px, calc(env(safe-area-inset-top, 0px) + 12px)) clamp(16px, 3.4vw, 44px) 14px;
+      background:linear-gradient(to bottom, rgba(242,240,236,.94) 0%, rgba(242,240,236,.78) 72%, rgba(242,240,236,0) 100%);
+    }
+    .mark{
+      display:flex; align-items:center; gap:9px;
+      font-size:15px; letter-spacing:-.012em; color:var(--fg);
+      min-width:0; flex-shrink:1;
+    }
+    .mark-star{ opacity:.85; }
+    .mark-logo{
+      display:block; height:clamp(72px, 8.8vw, 104px); width:auto;
+      object-fit:contain;
+    }
+
+    .nav{
+      display:flex; align-items:center; gap:clamp(14px, 2.4vw, 32px); flex-shrink:0;
+    }
+    .nav a:not(.pill){
+      color:var(--fg); text-decoration:none; font-size:14.5px; letter-spacing:-.008em;
+      opacity:.88; transition:opacity .3s var(--ease);
+    }
+    .nav a:not(.pill):hover{ opacity:1; }
+
+    .pill{
+      display:inline-flex; align-items:center; justify-content:center;
+      height:40px; padding:0 21px; border-radius:999px;
+      background:var(--pill-bg); color:var(--pill-fg);
+      font-size:14.5px; font-weight:500; letter-spacing:-.008em;
+      text-decoration:none; white-space:nowrap; opacity:1;
+      border:1px solid rgba(10,9,8,.12);
+      box-shadow:0 1px 0 rgba(255,255,255,.10) inset;
+      -webkit-text-fill-color:var(--pill-fg);
+      transition:transform .4s var(--ease), background .3s var(--ease), color .3s var(--ease);
+    }
+    .nav .pill{ color:#fff; -webkit-text-fill-color:#fff; }
+    .pill:hover, .pill:focus-visible{
+      transform:translateY(-2px); background:#000; color:#fff; -webkit-text-fill-color:#fff;
+    }
+    .pill:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+
+    .panels{ position:fixed; inset:0; z-index:20; pointer-events:none; }
+    .panel{
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+      padding:max(104px, calc(env(safe-area-inset-top, 0px) + 88px)) clamp(20px, 5vw, 60px) max(96px, calc(env(safe-area-inset-bottom, 0px) + 80px));
+      opacity:0; will-change:opacity,transform;
+    }
+    .panel[aria-hidden="true"] .cta{ pointer-events:none; }
+
+    .eyebrow{
+      display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+      gap:6px 12px; font-size:12.5px; letter-spacing:.045em; color:var(--fg-soft);
+      margin-bottom:clamp(16px,2vw,22px); max-width:min(46ch, 100%); text-align:center;
+    }
+    h1{
+      font-weight:400; font-size:clamp(34px, 7.1vw, 104px); line-height:.98;
+      letter-spacing:-.036em; max-width:15ch; text-wrap:balance;
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:clamp(14px, 2.2vw, 28px) clamp(18px, 3vw, 44px);
+      width:100%; max-width:min(820px, 100%);
+      font-size:clamp(22px, 3vw, 42px); line-height:1.1; letter-spacing:-.025em;
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar{
+      display:flex; flex-direction:column; align-items:center; gap:clamp(4px, .6vw, 8px);
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+      font-size:clamp(14px, 1.55vw, 21px); line-height:1.3;
+      letter-spacing:0; color:var(--fg-soft);
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+      display:flex; flex-direction:column; align-items:center;
+      gap:clamp(12px, 1.8vw, 22px);
+      width:100%; max-width:min(760px, 100%);
+      font-size:clamp(24px, 3.8vw, 52px); line-height:1.06; letter-spacing:-.03em;
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-title{
+      display:block; max-width:24ch; text-wrap:balance;
+    }
+    main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+      display:block; font-size:clamp(15px, 1.45vw, 22px); line-height:1.45;
+      letter-spacing:-.01em; color:var(--fg-soft);
+      max-width:min(54ch, 100%); text-wrap:pretty;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+      position:absolute; z-index:-1;
+      top:max(116px, calc(env(safe-area-inset-top, 0px) + 104px));
+      right:0;
+      width:clamp(242px, 38.5vw, 594px);
+      aspect-ratio:1 / 1;
+      object-fit:contain; object-position:right top;
+      transform-origin:right center;
+      transform:perspective(1100px) rotateY(-6deg) rotateX(2deg);
+      filter:drop-shadow(-12px 18px 26px rgba(13,12,11,.18)) drop-shadow(-2px 4px 8px rgba(13,12,11,.10));
+      pointer-events:none;
+    }
+    .sub{
+      margin-top:clamp(18px,2.2vw,28px); font-size:clamp(15px,1.28vw,19px);
+      line-height:1.5; letter-spacing:-.008em; color:var(--fg-soft);
+      max-width:min(46ch, 100%); text-wrap:pretty;
+    }
+    main:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(2) .sub-te{
+      display:block; letter-spacing:0; color:var(--fg); margin-bottom:6px;
+    }
+    main:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(2) .sub-lead{
+      display:block; font-weight:500; color:var(--fg); margin-bottom:6px;
+    }
+    .cta{
+      margin-top:clamp(28px,3.4vw,44px); pointer-events:auto; width:100%;
+      display:flex; justify-content:center;
+    }
+    .cta .pill{ height:48px; padding:0 27px; font-size:15px; max-width:min(100%, 320px); }
+
+    .foot{
+      position:fixed; bottom:0; left:0; right:0; z-index:40;
+      display:flex; justify-content:center;
+      margin:0 auto;
+      padding:14px clamp(16px, 4vw, 24px) max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+      font-size:12px; line-height:1.45; letter-spacing:.02em; color:var(--fg-faint);
+      text-align:center; pointer-events:none;
+      background:linear-gradient(to top, rgba(242,240,236,.92) 0%, rgba(242,240,236,.72) 72%, rgba(242,240,236,0) 100%);
+    }
+
+    .track{
+      position:relative; z-index:25; pointer-events:none;
+      padding-top:max(520vh, 3000px);
+    }
+    .society-essay{
+      pointer-events:auto;
+      background:transparent;
+      padding:clamp(140px, 18vw, 220px) clamp(20px, 5vw, 60px) max(112px, calc(env(safe-area-inset-bottom, 0px) + 96px));
+    }
+    .society-inner{
+      max-width:68ch; margin:0 auto;
+      background:transparent;
+      border-top:1px solid var(--rule);
+      padding-top:clamp(32px, 5vw, 56px);
+      text-shadow:0 1px 18px rgba(242,240,236,.65);
+    }
+    .society-title{
+      font-weight:400; font-size:clamp(30px, 4.4vw, 60px);
+      line-height:1.04; letter-spacing:-.03em; color:var(--fg);
+      text-wrap:balance;
+    }
+    .society-byline{
+      margin-top:12px; font-size:clamp(13px, 1.1vw, 15px);
+      letter-spacing:.01em; color:var(--fg-soft);
+    }
+    .society-body{
+      margin-top:clamp(28px, 3.6vw, 44px);
+      display:flex; flex-direction:column; gap:1.25em;
+      font-size:clamp(15.5px, 1.2vw, 18px); line-height:1.65;
+      letter-spacing:-.006em; color:var(--fg); text-wrap:pretty;
+    }
+    .society-motto{
+      margin-top:.5em; padding-top:1.2em; border-top:1px solid var(--rule);
+      font-size:clamp(20px, 1.8vw, 26px); line-height:1.4;
+      letter-spacing:0; color:var(--fg);
+    }
+    .society-closing{ font-weight:500; margin-top:.35em; }
+    .society-sign{
+      margin-top:.35em; font-size:clamp(14px, 1.1vw, 16px);
+      line-height:1.55; color:var(--fg-soft);
+    }
+
+    @media (max-width:900px){
+      .veil{
+        background:
+          linear-gradient(to bottom, rgba(242,240,236,.72) 0%, rgba(242,240,236,.18) 24%, rgba(242,240,236,.18) 76%, rgba(242,240,236,.74) 100%),
+          radial-gradient(100% 80% at 50% 48%, rgba(242,240,236,0) 0%, rgba(242,240,236,.40) 100%),
+          rgba(242,240,236,.24);
+      }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(104px, calc(env(safe-area-inset-top, 0px) + 92px));
+        right:0; width:clamp(198px, 30.8vw, 319px);
+      }
+    }
+
+    @media (max-width:720px){
+      .nav a:not(.pill){ display:none; }
+      .mark{ font-size:14px; }
+      .mark-logo{ height:72px; }
+      .nav .pill{ height:38px; padding:0 16px; font-size:13.5px; }
+      h1{ max-width:12ch; font-size:clamp(30px, 9.8vw, 52px); }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap:12px 16px; max-width:100%; font-size:clamp(19px, 5.2vw, 28px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(13px, 3.6vw, 17px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        max-width:100%; gap:10px; font-size:clamp(20px, 5.8vw, 30px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(13.5px, 3.8vw, 16px); max-width:38ch;
+      }
+      .sub{ font-size:15px; max-width:34ch; }
+      .panel{
+        padding:max(92px, calc(env(safe-area-inset-top, 0px) + 76px)) 18px max(88px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+      }
+      .foot{ font-size:11px; max-width:34ch; }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(84px, calc(env(safe-area-inset-top, 0px) + 72px));
+        right:0; width:clamp(141px, 37.4vw, 202px);
+      }
+    }
+
+    @media (max-width:420px){
+      .mark-star{ display:none; }
+      .nav .pill{ height:36px; padding:0 14px; font-size:13px; }
+      h1{ max-width:11ch; font-size:clamp(28px, 10.5vw, 40px); }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        max-width:100%; font-size:clamp(18px, 5.2vw, 22px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(12.5px, 3.6vw, 15px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        max-width:100%; font-size:clamp(18px, 5.5vw, 24px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(13px, 3.6vw, 14.5px); max-width:34ch;
+      }
+      .eyebrow{ font-size:11px; letter-spacing:.04em; max-width:28ch; }
+      .cta .pill{ width:100%; max-width:280px; height:44px; padding:0 20px; font-size:14px; }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(80px, calc(env(safe-area-inset-top, 0px) + 68px));
+        right:0; width:141px;
+      }
+    }
+
+    @media (max-height:520px) and (orientation:landscape){
+      .panel{
+        padding:max(72px, calc(env(safe-area-inset-top, 0px) + 56px)) 24px max(64px, calc(env(safe-area-inset-bottom, 0px) + 48px));
+      }
+      h1{ font-size:clamp(28px, 8vh, 44px); }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1){
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+        gap:10px 18px; font-size:clamp(16px, 4.5vh, 24px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(2) > h1:nth-of-type(1) .pillar-te{
+        font-size:clamp(11.5px, 3vh, 15px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1){
+        gap:8px; font-size:clamp(17px, 4.8vh, 26px);
+      }
+      main:nth-of-type(1) > section:nth-of-type(3) > h1:nth-of-type(1) .dedication-quote{
+        font-size:clamp(12px, 3.2vh, 15px); max-width:56ch;
+      }
+      .sub{ margin-top:12px; font-size:14px; }
+      .cta{ margin-top:16px; }
+      main:nth-of-type(1) > section:nth-of-type(1) > .founder-portrait{
+        top:max(68px, calc(env(safe-area-inset-top, 0px) + 56px));
+        right:0; width:clamp(158px, 48.4vh, 246px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="boot" id="boot">
+    <div class="bar"><i id="bootBar"></i></div>
+    <p id="bootPct">LOADING 0%</p>
+  </div>
+
+  <div class="stage">
+    <video id="clip" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="veil"></div>
+    <div class="grain"></div>
+  </div>
+
+  <i class="meter" id="meter"></i>
+
+  <header class="chrome">
+    <div class="mark"><img class="mark-logo" src="assets/aistudio/IMG-20260416-WA0004_transparent.png" alt="VRRV Family Vasudha Foundation" /></div>
+    <nav class="nav">
+      <a href="#board">Works</a>
+      <a href="#visit">About</a>
+      <a class="pill" href="#order">Start a brief</a>
+    </nav>
+  </header>
+
+  <main class="panels">
+    <section class="panel" data-panel>
+      <img class="founder-portrait" src="assets/aistudio/founder_3d_transparent.png" alt="Sri Mantena Venkata Ramaraju" />
+      <p class="eyebrow">Objects studio <span>&middot;</span> No. 112 Render Lane</p>
+      <h1>VRRV Family Vasudha Foundation</h1>
+      <p class="sub"><span class="sub-te" lang="te">సర్వేజనా సుఖినోభవంతు</span>&lsquo;Sarvejana sukhino Bhavanthu&rsquo; &mdash; May all be happy. It is my deep wish that the ancient motto finds resonance in us all.</p>
+      <div class="cta"><a class="pill" href="#board">View the reel</a></div>
+    </section>
+
+    <section class="panel" data-panel>
+      <p class="eyebrow">Across the studio</p>
+      <h1>
+        <span class="pillar"><span>Aashraya</span><span class="pillar-te" lang="te">ఆశ్రయ</span></span>
+        <span class="pillar"><span>Aadarana</span><span class="pillar-te" lang="te">ఆదరణ</span></span>
+        <span class="pillar"><span>Aalayam</span><span class="pillar-te" lang="te">ఆలయం</span></span>
+        <span class="pillar"><span>Akshaya</span><span class="pillar-te" lang="te">అక్షయ</span></span>
+        <span class="pillar"><span>Aarogyam</span><span class="pillar-te" lang="te">ఆరోగ్యం</span></span>
+        <span class="pillar"><span>Aksharam</span><span class="pillar-te" lang="te">అక్షరం</span></span>
+      </h1>
+      <p class="sub"><span class="sub-lead">Services &amp; Humanitarian Initiatives</span>Guided by the vision of Chairman &amp; Managing Director Sri Mantena Venkata Rama Raju, Vasudha Foundation conducts purposeful seva initiatives across communities to protect, uplift, and empower vulnerable lives.</p>
+      <div class="cta"><a class="pill" href="#visit">Tour our space</a></div>
+    </section>
+
+    <section class="panel" data-panel>
+      <p class="eyebrow">The surface</p>
+      <h1>
+        <span class="dedication-title">Sri Mantena Venkata Ramaraju&apos;s Sankalpa &amp; Family Dedication</span>
+        <span class="dedication-quote">&ldquo;Following in his footsteps, the whole family feels that it&apos;s their good fortune to be of service to people. The teams and partners running the Foundation&apos;s branches deserve the highest appreciation for their tireless, selfless service to humanity.&rdquo;</span>
+      </h1>
+      <p class="sub">Custom surface shaders whipped every morning, spread to the edge and weighed by the quarter pound.</p>
+      <div class="cta"><a class="pill" href="#order">Start a brief</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">112 Render Lane &nbsp;&middot;&nbsp; Tue–Sun, 9am till sold out</footer>
+
+  <div class="track">
+    <article class="society-essay">
+      <div class="society-inner">
+        <h2 class="society-title">We&rsquo;re for Society</h2>
+        <p class="society-byline">Sri Mantena Venkata Ramaraju &bull; Founder, Chairman &amp; Managing Director</p>
+
+        <div class="society-body">
+          <p>Progress depends on rulers and the ruled working in harmony. If everybody depends on government for everything, then both the government and citizens lose out.</p>
+
+          <p>We are social animals. Those who have overcome problems, earned and created wealth should share some of that with the rest of society. They should have a knack for understanding society&rsquo;s problems. We should help out.</p>
+
+          <p>Many people in society are doing their bit for society. There are organizations, too. The stories of our ancients are inspiration for all that.</p>
+
+          <p>We all have a responsibility to look after people, especially elders and children. The help need not be monetary; a soothing word in difficult times will do. We could contribute our labour. Encouraging them will also do. By all these, we can relate to them.</p>
+
+          <p>If you are in a technical field or industry, you could encourage entrepreneurs. Your life story, your suggestions, based on your own journey, will help them. They will save time and money if the budding industrialists know how you weathered the problems.</p>
+
+          <p>We have to work with discipline and determination. Patience, cooperation and sacrifice &mdash; all these virtues will help in taking us forward. Without wasting time, if we spend our lives in good thoughts, our lives will be blessed.</p>
+
+          <p>We have not got this life because we desired it. Human beings are endowed with discrimination, but we are using it for our own selfish purposes. We are spoiling nature, harming many species.</p>
+
+          <p>In addition to our family responsibilities, we have to make it our second nature to reach out to others in need, without expecting anything in return.</p>
+
+          <p>Let&rsquo;s hope for a change in society. Let&rsquo;s hope people will work in unison.</p>
+
+          <p class="society-motto" lang="te">సర్వేజనా సుఖినోభవంతు</p>
+
+          <p>&lsquo;Sarvejana sukhino Bhavanthu&rsquo; &mdash; May all be happy. It is my deep wish that the ancient motto finds resonance in us all.</p>
+
+          <p>There should be a time when we all think about others&rsquo; welfare. Let&rsquo;s pray that all good people will be free of troubles. Let&rsquo;s contribute our mite.</p>
+
+          <p class="society-closing">Let&rsquo;s love nature... let&rsquo;s serve society.</p>
+
+          <p class="society-sign">&mdash; Mantena Venkata Ramaraju<br />Founder, Chairman &amp; Managing Director</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // Logo reveal clip: 1280x720, 30fps, all-intra (every frame is a keyframe) so
+      // scroll scrubbing can land on an exact frame instantly without inter-frame decode stalls.
+      var VIDEO_URL = "assets/video/logo-reveal.mp4";
+
+      var clip = document.getElementById("clip");
+      var boot = document.getElementById("boot");
+      var bootBar = document.getElementById("bootBar");
+      var bootPct = document.getElementById("bootPct");
+      var meter = document.getElementById("meter");
+      var panels = [].slice.call(document.querySelectorAll("[data-panel]"));
+
+      // [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd] in 0..1 page progress.
+      // Gaps between one panel's fadeOutEnd and the next's fadeInStart are deliberate
+      // dead zones — video only — so two panels are never readable at the same time.
+      var CUES = [
+        [0.00, 0.00, 0.12, 0.18],
+        [0.26, 0.32, 0.42, 0.48],
+        [0.55, 0.61, 0.68, 0.73]
+      ];
+      var DRIFT = 22;
+
+      function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+      function smooth(t){ return t * t * (3 - 2 * t); }
+      function ramp(p, a, b){
+        if (b <= a) return p >= b ? 1 : 0;
+        return smooth(clamp((p - a) / (b - a), 0, 1));
+      }
+
+      var progress = 0;
+      var seekTo = 0;
+      var seekAt = 0;
+      var duration = 0;
+      var ready = false;
+      var started = false;
+      var attached = false;
+
+      function readScroll(){
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress = max > 0 ? clamp(window.pageYOffset / max, 0, 1) : 0;
+        if (duration) seekTo = progress * duration;
+      }
+
+      function paint(){
+        meter.style.transform = "scaleX(" + progress + ")";
+        for (var i = 0; i < panels.length; i++){
+          var el = panels[i];
+          var c = CUES[i];
+          var enter = ramp(progress, c[0], c[1]);
+          var leave = ramp(progress, c[2], c[3]);
+          var o = enter * (1 - leave);
+          var y = (1 - enter) * DRIFT - leave * DRIFT;
+          el.style.opacity = o;
+          el.style.transform = "translate3d(0," + y + "px,0)";
+          el.style.pointerEvents = o > 0.6 ? "auto" : "none";
+          el.setAttribute("aria-hidden", o > 0.6 ? "false" : "true");
+        }
+      }
+
+      function frame(){
+        if (ready && duration){
+          var gap = seekTo - seekAt;
+          if (Math.abs(gap) > 0.0008){
+            seekAt += gap * 0.115; // easing factor — do not change
+            if (clip.readyState >= 2 && !clip.seeking){
+              try { clip.currentTime = seekAt; } catch (e) {}
+            }
+          }
+        }
+        paint();
+        requestAnimationFrame(frame);
+      }
+
+      function setProgress(f){
+        var p = clamp(f, 0, 1);
+        bootBar.style.transform = "scaleX(" + p + ")";
+        bootPct.textContent = "LOADING " + Math.round(p * 100) + "%";
+      }
+
+      function start(){
+        if (started) return;
+        started = true;
+        ready = true;
+        boot.classList.add("done");
+        readScroll();
+        seekAt = seekTo;
+      }
+
+      function attach(src){
+        if (attached) return;
+        attached = true;
+        clip.addEventListener("loadedmetadata", function(){
+          duration = clip.duration || 0;
+          clip.pause();
+          readScroll();
+          seekAt = seekTo;
+          try { clip.currentTime = seekAt; } catch (e) {}
+        });
+        clip.addEventListener("loadeddata", start);
+        clip.addEventListener("canplaythrough", start);
+        clip.addEventListener("error", start);
+        clip.src = src;
+        clip.load();
+        setTimeout(start, 12000);
+      }
+
+      // Fetch the mp4 into a fully buffered Blob first: seeking inside an in-memory Blob
+      // is near-instant, whereas HTTP range requests over the network turn scrubbing into a slideshow.
+      function preload(){
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var bail = setTimeout(function(){
+          if (!attached){
+            if (ctrl) ctrl.abort();
+            setProgress(1);
+            attach(VIDEO_URL);
+          }
+        }, 15000);
+
+        fetch(VIDEO_URL, ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function(res){
+            if (!res.ok || !res.body) throw new Error("stream unavailable");
+            var total = parseInt(res.headers.get("content-length"), 10) || 0;
+            var reader = res.body.getReader();
+            var chunks = [];
+            var got = 0;
+
+            function pump(){
+              return reader.read().then(function(r){
+                if (r.done) return new Blob(chunks, { type:"video/mp4" });
+                chunks.push(r.value);
+                got += r.value.byteLength;
+                setProgress(total ? got / total : Math.min(got / 11e6, 0.95));
+                return pump();
+              });
+            }
+            return pump();
+          })
+          .then(function(blob){
+            clearTimeout(bail);
+            setProgress(1);
+            attach(URL.createObjectURL(blob));
+          })
+          .catch(function(){
+            clearTimeout(bail);
+            setProgress(1);
+            attach(VIDEO_URL);
+          });
+      }
+
+      // iOS Safari will not paint video frames until playback has been triggered at least once,
+      // so nudge play() on the first user gesture and pause immediately.
+      function unlock(){
+        var p = clip.play();
+        if (p && p.then) p.then(function(){ clip.pause(); }).catch(function(){});
+        else clip.pause();
+      }
+      ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function(ev){
+        window.addEventListener(ev, unlock, { once:true, passive:true });
+      });
+
+      window.addEventListener("scroll", readScroll, { passive:true });
+      window.addEventListener("resize", readScroll);
+
+      readScroll();
+      paint();
+      preload();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
